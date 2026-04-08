@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SignalWitness — Three Independent Reviews</title>
+  <meta name="description" content="Paste a claim, idea, decision, or short description. Get three independent reviews and one clear Signal Read.">
+  <meta property="og:title" content="SignalWitness — Three Independent Reviews">
+  <meta property="og:description" content="Three independent reviews. One clear Signal Read.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://signalwitness.ai">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;900&family=Recursive:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark:#080D14; --bg-card:#111B2C; --bg-card-hover:#162035;
+      --border:#253348; --border-bright:#2E4262;
+      --cyan:#38BDF8; --cyan-dim:#1E6E9C; --cyan-glow:rgba(56,189,248,0.15);
+      --green:#4ADE80; --amber:#FBBF24; --red:#F87171;
+      --text-primary:#E2E8F0; --text-secondary:#94A3B8; --text-dim:#64748B;
+      --font-display:'Red Hat Display',sans-serif;
+      --font-mono:'JetBrains Mono',monospace;
+      --font-body:'Recursive',sans-serif;
+      --shadow:0 2px 16px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg-dark);color:var(--text-primary);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden;}
+    .mesh-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(56,189,248,0.08),transparent),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(167,139,250,0.05),transparent),radial-gradient(ellipse 40% 30% at 10% 60%,rgba(56,189,248,0.04),transparent);}
+    .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:256px;}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 40px;position:relative;z-index:2;}
+    .wrap-narrow{max-width:760px;margin:0 auto;padding:0 40px;position:relative;z-index:2;}
+
+    /* ── TWO-LAYER NAV ── */
+    .nav-wrap{position:fixed;top:0;left:0;right:0;z-index:200;}
+    .nav-strip{background:rgba(3,5,10,0.85);border-bottom:1px solid rgba(255,255,255,0.05);backdrop-filter:blur(12px);}
+    .nav-strip-inner{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:34px;}
+    .nav-strip-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text-dim);font-family:var(--font-mono);font-size:11px;letter-spacing:0.04em;transition:color 0.2s;}
+    .nav-strip-brand:hover{color:var(--cyan);}
+    .nav-strip-brand img{height:16px;width:auto;opacity:0.75;filter:brightness(1.1);}
+    .nav-strip-links{display:flex;gap:20px;}
+    .nav-strip-links a{color:var(--text-dim);text-decoration:none;font-family:var(--font-mono);font-size:11px;letter-spacing:0.02em;transition:color 0.2s;}
+    .nav-strip-links a:hover{color:var(--cyan);}
+    .nav-main{background:rgba(5,8,14,0.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--border-bright);}
+    .nav-main-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 40px;}
+    .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    /* FIX: remove circular bg from logo, use screen blend */
+    
+    .nav-wordmark{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--text-primary);letter-spacing:-0.01em;}
+    .nav-wordmark span{color:var(--cyan);}
+    .nav-cta{display:inline-flex;align-items:center;padding:9px 22px;background:var(--cyan);color:var(--bg-dark);font-family:var(--font-display);font-weight:700;font-size:14px;border-radius:6px;text-decoration:none;transition:all 0.2s;}
+    .nav-cta:hover{background:#5CC8FA;transform:translateY(-1px);box-shadow:0 6px 24px rgba(56,189,248,0.3);}
+
+    /* ── HERO ── */
+    .hero{padding:128px 0 52px;text-align:center;position:relative;z-index:2;}
+    .hero h1{font-family:var(--font-display);font-weight:900;font-size:clamp(28px,5vw,58px);line-height:1.08;letter-spacing:-0.03em;margin-bottom:22px;color:var(--text-primary);max-width:780px;margin-left:auto;margin-right:auto;}
+    .hero h1 .accent{background:linear-gradient(135deg,var(--cyan),#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .hero-sub{font-size:18px;color:var(--text-secondary);max-width:620px;margin:0 auto 28px;line-height:1.7;}
+    .trust-line{display:inline-flex;align-items:center;gap:14px;font-family:var(--font-mono);font-size:12px;color:var(--cyan);letter-spacing:0.05em;}
+    .trust-line::before,.trust-line::after{content:'';display:block;width:44px;height:1px;background:var(--cyan-dim);}
+
+    /* ── HOW IT WORKS ── */
+    .hiw{padding:56px 0 0;position:relative;z-index:2;}
+    .hiw-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;}
+    .hiw-step{text-align:center;padding:26px 22px;border-radius:14px;border:1px solid var(--border-bright);background:var(--bg-card);box-shadow:var(--shadow);}
+    .hiw-num{width:28px;height:28px;border-radius:50%;background:var(--cyan-glow);border:1px solid var(--cyan-dim);color:var(--cyan);font-family:var(--font-mono);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+    .hiw-label{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--text-primary);margin-bottom:6px;}
+    .hiw-sub{font-size:12px;color:var(--text-dim);line-height:1.55;}
+    .hiw-arrow{color:var(--cyan-dim);font-size:20px;padding:0 18px;user-select:none;}
+
+    /* ── INPUT ── */
+    .input-section{padding:56px 0 0;position:relative;z-index:2;}
+    .input-label{font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;display:block;}
+    .input-box{background:var(--bg-card);border:1px solid var(--border-bright);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);}
+    .input-box textarea{width:100%;min-height:120px;background:transparent;border:none;border-bottom:1px solid var(--border-bright);color:var(--text-primary);font-family:var(--font-body);font-size:15px;line-height:1.7;padding:22px 26px;resize:none;outline:none;transition:border-color 0.2s;}
+    .input-box textarea::placeholder{color:var(--text-dim);}
+    .input-box textarea:focus{border-bottom-color:var(--cyan-dim);}
+    .input-footer{display:flex;align-items:center;justify-content:space-between;padding:14px 26px;gap:16px;background:rgba(0,0,0,0.2);}
+    .input-meta{display:flex;align-items:center;gap:16px;flex:1;}
+    .rate-bar{display:flex;align-items:center;gap:8px;}
+    .rate-pips{display:flex;gap:6px;}
+    .rate-pip{width:9px;height:9px;border-radius:50%;background:var(--border-bright);transition:background 0.3s;}
+    .rate-pip.used{background:var(--border);}
+    .rate-pip.available{background:var(--cyan);box-shadow:0 0 8px rgba(56,189,248,0.5);}
+    .rate-text{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);}
+    .char-count{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);}
+    .review-btn{padding:11px 26px;background:var(--cyan);color:var(--bg-dark);font-family:var(--font-display);font-weight:700;font-size:14px;border:none;border-radius:8px;cursor:pointer;white-space:nowrap;transition:all 0.2s;display:flex;align-items:center;gap:8px;}
+    .review-btn:hover:not(:disabled){background:#5CC8FA;transform:translateY(-1px);box-shadow:0 6px 24px rgba(56,189,248,0.3);}
+    .review-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+    .review-btn .spinner{width:14px;height:14px;border:2px solid rgba(8,13,20,0.3);border-top-color:var(--bg-dark);border-radius:50%;animation:spin 0.7s linear infinite;display:none;}
+    .review-btn.loading .spinner{display:block;}
+    .review-btn.loading .btn-label{display:none;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .error-banner{margin-top:12px;padding:13px 18px;border-radius:10px;border:1px solid rgba(248,113,113,0.35);background:rgba(248,113,113,0.07);font-family:var(--font-mono);font-size:12px;color:var(--red);display:none;}
+    .error-banner.visible{display:block;}
+
+    /* ── SIGNAL READ — FIX: uses .wrap (full width, matches three-grid) ── */
+    .sr-section{padding:32px 0 0;position:relative;z-index:2;}
+    .sr-label{font-family:var(--font-mono);font-size:10px;color:var(--cyan);text-transform:uppercase;letter-spacing:0.16em;margin-bottom:10px;}
+    .sr-box{background:var(--bg-card);border:1px solid var(--border-bright);border-radius:16px;padding:26px 30px;min-height:80px;display:flex;align-items:center;box-shadow:var(--shadow);transition:border-color 0.4s,box-shadow 0.4s;}
+    .sr-box.active{border-color:var(--cyan-dim);box-shadow:0 0 50px rgba(56,189,248,0.12),var(--shadow);}
+    .sr-box.thinking{animation:srPulse 1.8s ease-in-out infinite;}
+    @keyframes srPulse{0%,100%{box-shadow:var(--shadow);}50%{box-shadow:0 0 30px rgba(56,189,248,0.15),var(--shadow);}}
+    .sr-text{font-family:var(--font-display);font-size:17px;font-weight:500;line-height:1.65;color:var(--text-primary);}
+    .sr-text.idle{color:var(--text-dim);font-style:italic;font-weight:400;font-size:15px;}
+    .sr-text.thinking-text{color:var(--text-dim);font-style:italic;font-weight:400;font-size:15px;}
+
+    /* ── REVIEW BOXES — FIX: uses .wrap (matches three-grid) ── */
+    .reviews-section{padding:20px 0 0;position:relative;z-index:2;}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+    .review-box{background:var(--bg-card);border:1px solid var(--border-bright);border-radius:14px;padding:24px;box-shadow:var(--shadow);min-height:170px;position:relative;overflow:hidden;transition:border-color 0.4s,box-shadow 0.3s;}
+    .review-box.thinking::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scan 1.8s ease-in-out infinite;}
+    @keyframes scan{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+    .review-box.confirmed{border-color:rgba(74,222,128,0.45);box-shadow:0 0 24px rgba(74,222,128,0.07),var(--shadow);}
+    .review-box.partial{border-color:rgba(251,191,36,0.45);box-shadow:0 0 24px rgba(251,191,36,0.07),var(--shadow);}
+    .review-box.contested{border-color:rgba(248,113,113,0.45);box-shadow:0 0 24px rgba(248,113,113,0.07),var(--shadow);}
+    /* Review header row: number left, AI name right */
+    .review-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+    .review-num{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.12em;}
+    .review-model{font-family:var(--font-mono);font-size:10px;color:var(--cyan);opacity:0.7;letter-spacing:0.04em;}
+    .review-idle{color:var(--text-dim);font-size:13px;font-style:italic;}
+    .vbadge{display:inline-block;padding:4px 12px;border-radius:5px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;}
+    .vbadge.confirmed{background:rgba(74,222,128,0.15);color:var(--green);border:1px solid rgba(74,222,128,0.3);}
+    .vbadge.partial{background:rgba(251,191,36,0.15);color:var(--amber);border:1px solid rgba(251,191,36,0.3);}
+    .vbadge.contested{background:rgba(248,113,113,0.15);color:var(--red);border:1px solid rgba(248,113,113,0.3);}
+    .vbadge.error{background:rgba(100,116,139,0.12);color:var(--text-dim);border:1px solid rgba(100,116,139,0.2);}
+    .vconf{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);margin-bottom:10px;}
+    .vreasoning{font-size:12px;color:var(--text-secondary);line-height:1.65;}
+    .vspots{margin-top:12px;}
+    .vspot-label{font-family:var(--font-mono);font-size:9px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;}
+    .vspot-item{font-size:11px;color:var(--amber);padding-left:10px;border-left:2px solid rgba(251,191,36,0.3);margin-bottom:4px;line-height:1.5;}
+
+    /* ── THREE REVIEWS ── */
+    .three-section{padding:72px 0 0;position:relative;z-index:2;}
+    .section-eyebrow{font-family:var(--font-mono);font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:12px;text-align:center;}
+    .section-title{font-family:var(--font-display);font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-0.02em;text-align:center;margin-bottom:10px;color:var(--text-primary);}
+    .section-sub{text-align:center;color:var(--text-secondary);font-size:16px;max-width:520px;margin:0 auto 44px;line-height:1.65;}
+    .three-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .three-card{padding:30px;border-radius:16px;border:1px solid var(--border-bright);background:var(--bg-card);box-shadow:var(--shadow);position:relative;overflow:hidden;}
+    .three-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+    .three-card:nth-child(1)::before{background:linear-gradient(90deg,var(--green),transparent);}
+    .three-card:nth-child(2)::before{background:linear-gradient(90deg,var(--amber),transparent);}
+    .three-card:nth-child(3)::before{background:linear-gradient(90deg,var(--cyan),transparent);}
+    .three-card-num{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px;}
+    .three-card-role{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--text-primary);margin-bottom:10px;}
+    .three-card-desc{font-size:14px;color:var(--text-secondary);line-height:1.65;}
+    .trust-note{margin-top:28px;text-align:center;font-size:13px;color:var(--text-dim);font-family:var(--font-mono);padding:14px 20px;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,0.2);}
+
+    /* ── CTA ── */
+    .cta-section{padding:56px 0 80px;display:none;position:relative;z-index:2;}
+    .cta-section.visible{display:block;}
+    .cta-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+    .cta-primary{display:inline-flex;align-items:center;padding:14px 30px;background:var(--cyan);color:var(--bg-dark);font-family:var(--font-display);font-weight:700;font-size:15px;border-radius:8px;text-decoration:none;transition:all 0.2s;}
+    .cta-primary:hover{background:#5CC8FA;transform:translateY(-1px);box-shadow:0 8px 30px rgba(56,189,248,0.3);}
+    .cta-secondary{display:inline-flex;align-items:center;padding:14px 30px;background:transparent;color:var(--text-primary);font-family:var(--font-display);font-weight:600;font-size:15px;border:1px solid var(--border-bright);border-radius:8px;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+    .cta-secondary:hover{border-color:var(--cyan);background:var(--cyan-glow);}
+
+    /* ── FOOTER — blended ── */
+    footer{position:relative;z-index:2;margin-top:80px;}
+    .footer-fade{height:1px;background:linear-gradient(to right,transparent,var(--border-bright),transparent);margin:0 40px;}
+    .footer-inner{padding:48px 40px 32px;display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap;}
+    .footer-brand{display:flex;flex-direction:column;gap:12px;max-width:280px;}
+    .footer-logo-row{display:flex;align-items:center;gap:12px;}
+    .footer-logo-img{width:38px;height:38px;object-fit:contain;mix-blend-mode:screen;}
+    .footer-logo-wordmark{font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--text-primary);}
+    .footer-logo-wordmark span{color:var(--cyan);}
+    .footer-tagline-text{font-size:13px;color:var(--text-dim);line-height:1.5;}
+    .footer-links{display:flex;flex-direction:column;gap:10px;}
+    .footer-links a{color:var(--text-dim);text-decoration:none;font-size:13px;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--cyan);}
+    .footer-bottom{padding:16px 40px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+    .footer-bottom-copy{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);}
+    .footer-tagline-stamp{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);letter-spacing:0.08em;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    .fade-up{animation:fadeUp 0.5s ease-out both;}
+
+    @media(max-width:768px){
+      .nav-strip-inner,.nav-main-inner{padding-left:20px;padding-right:20px;}
+      .nav-strip-links{display:none;}
+      .wrap,.wrap-narrow{padding:0 20px;}
+      .hiw-row{grid-template-columns:1fr;gap:10px;}
+      .hiw-arrow{text-align:center;padding:4px 0;}
+      .reviews-grid,.three-grid{grid-template-columns:1fr;}
+      .cta-row{flex-direction:column;}
+      .footer-inner,.footer-bottom,.footer-fade{padding-left:20px;padding-right:20px;}
+      .footer-inner{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="mesh-bg"></div>
+  <div class="grain"></div>
+
+  <!-- ── TWO-LAYER NAV ── -->
+  <div class="nav-wrap">
+    <div class="nav-strip">
+      <div class="nav-strip-inner">
+        <!-- FIX: hosted SignalNetwork logo instead of inline SVG -->
+        <a href="https://signalnetwork.ai" class="nav-strip-brand">
+          <img src="/sn-icon-white.svg" alt="SignalNetwork">
+          SignalNetwork
+        </a>
+        <div class="nav-strip-links">
+          <a href="https://signalnetwork.ai">Home</a>
+          <a href="https://signalnetwork.ai/node/dashboard.html">Dashboard</a>
+          <a href="https://signalnetwork.ai/claim">Claim a Signal</a>
+          <a href="https://governance.signalnetwork.ai">Governance</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-main">
+      <div class="nav-main-inner">
+        <a href="/" class="nav-brand">
+          <!-- FIX: mix-blend-mode:screen kills the circular dark background -->
+          
+          <div class="nav-wordmark">Signal<span>Witness</span></div>
+        </a>
+        <a href="https://signalnetwork.ai/claim" class="nav-cta">Claim Signal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="fade-up">Put an idea through <span class="accent">three independent checks</span> before you trust it</h1>
+      <p class="hero-sub fade-up">Paste a claim, idea, decision, or short description. SignalWitness runs three independent reviews, then shows what holds up, what raises concern, and what still needs verification.</p>
+      <div class="trust-line fade-up">Three independent reviews. One clear Signal Read.</div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="hiw">
+    <div class="wrap">
+      <div class="hiw-row">
+        <div class="hiw-step">
+          <div class="hiw-num">1</div>
+          <div class="hiw-label">Submit your reasoning</div>
+          <div class="hiw-sub">A claim, idea, decision, argument — anything you want checked</div>
+        </div>
+        <div class="hiw-arrow">→</div>
+        <div class="hiw-step">
+          <div class="hiw-num">2</div>
+          <div class="hiw-label">Three independent reviews run in parallel</div>
+          <div class="hiw-sub">Logic check, edge-case analysis, synthesis — simultaneously</div>
+        </div>
+        <div class="hiw-arrow">→</div>
+        <div class="hiw-step">
+          <div class="hiw-num">3</div>
+          <div class="hiw-label">Get one clear Signal Read</div>
+          <div class="hiw-sub">With the underlying reviews beneath it</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INPUT BLOCK — narrow, focused ── -->
+  <section class="input-section">
+    <div class="wrap-narrow">
+      <label class="input-label" for="claimInput">What do you want reviewed?</label>
+      <div class="input-box">
+        <textarea id="claimInput" placeholder="Can eating chocolate improve brain function?" maxlength="10000" rows="5" aria-label="Submit your reasoning"></textarea>
+        <div class="input-footer">
+          <div class="input-meta">
+            <div class="rate-bar">
+              <div class="rate-pips">
+                <div class="rate-pip" id="pip0"></div>
+                <div class="rate-pip" id="pip1"></div>
+                <div class="rate-pip" id="pip2"></div>
+              </div>
+              <span class="rate-text" id="rateText">3 reviews remaining today</span>
+            </div>
+            <span class="char-count" id="charCount">0 / 10,000</span>
+          </div>
+          <button class="review-btn" id="reviewBtn">
+            <div class="spinner"></div>
+            <span class="btn-label">Review This Claim</span>
+          </button>
+        </div>
+      </div>
+      <div class="error-banner" id="errorBanner" role="alert"></div>
+    </div>
+  </section>
+
+  <!-- ── SIGNAL READ — FIX: full .wrap width ── -->
+  <section class="sr-section">
+    <div class="wrap">
+      <div class="sr-label">Signal Read</div>
+      <div class="sr-box" id="srBox">
+        <div class="sr-text idle" id="srText">Submit a claim above to get your Signal Read.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REVIEW 1 / 2 / 3 — FIX: full .wrap width + AI names ── -->
+  <section class="reviews-section">
+    <div class="wrap">
+      <div class="reviews-grid">
+        <div class="review-box" id="rBox0">
+          <div class="review-header">
+            <div class="review-num">Review 1</div>
+            <div class="review-model">GPT-4o</div>
+          </div>
+          <div id="rContent0"><div class="review-idle">Awaiting submission...</div></div>
+        </div>
+        <div class="review-box" id="rBox1">
+          <div class="review-header">
+            <div class="review-num">Review 2</div>
+            <div class="review-model">Gemini</div>
+          </div>
+          <div id="rContent1"><div class="review-idle">Awaiting submission...</div></div>
+        </div>
+        <div class="review-box" id="rBox2">
+          <div class="review-header">
+            <div class="review-num">Review 3</div>
+            <div class="review-model">Claude</div>
+          </div>
+          <div id="rContent2"><div class="review-idle">Awaiting submission...</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THE THREE REVIEWS ── -->
+  <section class="three-section">
+    <div class="wrap">
+      <div class="section-eyebrow">How each review works</div>
+      <div class="section-title">Three mandates. One submission.</div>
+      <p class="section-sub">Each review runs independently with a different analytical mandate. They never see each other's work.</p>
+      <div class="three-grid">
+        <div class="three-card"><div class="three-card-num">Review 1 · GPT-4o</div><div class="three-card-role">Logic Check</div><p class="three-card-desc">Evaluates the logical coherence, internal consistency, and falsifiability of what you submitted. Looks for unstated assumptions that affect whether the reasoning holds.</p></div>
+        <div class="three-card"><div class="three-card-num">Review 2 · Gemini</div><div class="three-card-role">Edge-Case Analysis</div><p class="three-card-desc">Identifies failure modes, adversarial interpretations, and scenarios where the reasoning breaks down. Stress-tests it so you don't have to find the gaps yourself.</p></div>
+        <div class="three-card"><div class="three-card-num">Review 3 · Claude</div><div class="three-card-role">Synthesis</div><p class="three-card-desc">Weighs the logical validity against the edge-case concerns and produces a balanced final assessment. This is the review that anchors the Signal Read.</p></div>
+      </div>
+      <div class="trust-note">SignalWitness is a thinking tool, not a truth machine. The reviews identify what holds up and what needs more work — they don't determine whether something is factually true.</div>
+      <div style="height:48px;"></div>
+    </div>
+  </section>
+
+  <!-- ── CTA ROW ── -->
+  <section class="cta-section" id="ctaSection">
+    <div class="wrap">
+      <div class="cta-row">
+        <a href="https://signalnetwork.ai/claim" class="cta-primary">Claim Signal</a>
+        <button class="cta-secondary" id="reviewAnotherBtn">Review another claim</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-fade"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img class="footer-logo-img" src="/signalnetwork-witness-logo.png" alt="SignalWitness">
+          <div class="footer-logo-wordmark">Signal<span>Witness</span></div>
+        </div>
+        <div class="footer-tagline-text">The witness layer of SignalNetwork.</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://signalnetwork.ai">SignalNetwork</a>
+        <a href="https://governance.signalnetwork.ai">Governance</a>
+        <a href="https://signalnetwork.ai/claim">Claim Signal</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-copy">© 2026 SignalNetwork PBC · Public Benefit Corporation</div>
+      <div class="footer-tagline-stamp">IMMUTABLE · UNIQUE · FOUNDATIONAL</div>
+    </div>
+  </footer>
+
+  <script>
+    const API_ENDPOINT='https://middleware.signalnetwork.ai/api/v1/witness';
+    const DEMO_KEY='sw_demo_public_2026';
+    const DAILY_LIMIT=3;
+    const RATE_KEY='sw_usage_'+new Date().toISOString().slice(0,10);
+    const MODEL_NAMES=['GPT-4o','Gemini','Claude'];
+    function getUsage(){try{return parseInt(localStorage.getItem(RATE_KEY)||'0',10);}catch(e){return 0;}}
+    function bumpUsage(){try{localStorage.setItem(RATE_KEY,String(getUsage()+1));for(const k of Object.keys(localStorage)){if(k.startsWith('sw_usage_')&&k!==RATE_KEY)localStorage.removeItem(k);}}catch(e){}}
+    function updateRateBar(){const used=getUsage(),remaining=Math.max(0,DAILY_LIMIT-used);for(let i=0;i<3;i++){const p=document.getElementById('pip'+i);if(p)p.className='rate-pip '+(i<remaining?'available':'used');}const rt=document.getElementById('rateText');if(remaining===0){rt.textContent='Daily limit reached — resets midnight UTC';document.getElementById('reviewBtn').disabled=true;}else{rt.textContent=remaining===1?'1 review remaining today':remaining+' reviews remaining today';}}
+    document.getElementById('claimInput').addEventListener('input',function(){document.getElementById('charCount').textContent=this.value.length.toLocaleString()+' / 10,000';});
+    function buildSignalRead(data){const{verdicts,average_confidence}=data;if(!verdicts?.gpt||!verdicts?.gemini||!verdicts?.claude)return'Unable to synthesize — one or more reviews returned an incomplete response.';const vList=[verdicts.gpt.verdict,verdicts.gemini.verdict,verdicts.claude.verdict];const confirmed=vList.filter(v=>v==='CONFIRMED').length;const contested=vList.filter(v=>v==='CONTESTED').length;const synthText=(verdicts.claude.reasoning||'').trim();const firstSent=synthText.match(/^[^.!?]+[.!?]/)?.[0]||synthText.slice(0,130);const confPct=Math.round((average_confidence||0)*100);const confNote=confPct>=80?'':confPct>=60?' with some uncertainty':' with significant uncertainty';if(confirmed===3)return'All three independent reviews agree'+confNote+'. '+firstSent;if(contested===3)return'All three reviews raised serious concerns'+confNote+'. '+firstSent;if(contested>=2)return'The majority of reviews found serious issues'+confNote+'. '+firstSent;if(contested===1)return'The reviews are split — one check flagged serious concerns'+confNote+'. '+firstSent;if(confirmed===2)return'Two of three reviews broadly support this'+confNote+'. '+firstSent;return'The reviews show mixed findings'+confNote+'. '+firstSent;}
+    // Field mapping: gpt→0, gemini→1, claude→2
+    function renderBox(i,result){const box=document.getElementById('rBox'+i);const cont=document.getElementById('rContent'+i);if(!box||!cont||!result)return;box.classList.remove('thinking');const v=(result.verdict||'ERROR');const vl=v.toLowerCase();const cls=vl.includes('confirm')?'confirmed':vl.includes('contest')?'contested':vl==='error'?'error':'partial';box.className='review-box '+cls;const conf=typeof result.confidence==='number'?(result.confidence*100).toFixed(0)+'%':'—';const rea=result.reasoning?esc(result.reasoning.substring(0,240))+(result.reasoning.length>240?'…':''):'';const spots=Array.isArray(result.blind_spots)&&result.blind_spots.length?'<div class="vspots"><div class="vspot-label">Notable gaps</div>'+result.blind_spots.slice(0,2).map(b=>'<div class="vspot-item">'+esc(b)+'</div>').join('')+'</div>':'';cont.innerHTML='<div class="vbadge '+cls+'">'+v.replace(/_/g,' ')+'</div><div class="vconf">'+conf+' confidence</div>'+(rea?'<div class="vreasoning">'+rea+'</div>':'')+spots;}
+    function setThinking(){const box=document.getElementById('srBox'),txt=document.getElementById('srText');box.className='sr-box thinking';txt.className='sr-text thinking-text';txt.textContent='Running three independent reviews…';['rBox0','rBox1','rBox2'].forEach((id,i)=>{document.getElementById(id).className='review-box thinking';document.getElementById('rContent'+i).innerHTML='<div style="color:var(--text-dim);font-size:13px;font-style:italic;">Running check…</div>';});}
+    function resetIdle(){const box=document.getElementById('srBox'),txt=document.getElementById('srText');box.className='sr-box';txt.className='sr-text idle';txt.textContent='Submit a claim above to get your Signal Read.';['rBox0','rBox1','rBox2'].forEach((id,i)=>{document.getElementById(id).className='review-box';document.getElementById('rContent'+i).innerHTML='<div class="review-idle">Awaiting submission...</div>';});document.getElementById('reviewBtn').disabled=getUsage()>=DAILY_LIMIT;}
+    document.getElementById('reviewBtn').addEventListener('click',async()=>{const claim=document.getElementById('claimInput').value.trim();const errEl=document.getElementById('errorBanner');errEl.classList.remove('visible');if(!claim){showErr('Please enter something to review.');return;}if(claim.length>10000){showErr('Please keep it under 10,000 characters.');return;}if(getUsage()>=DAILY_LIMIT){showErr('Daily limit reached. Reviews reset at midnight UTC.');return;}const btn=document.getElementById('reviewBtn');btn.classList.add('loading');btn.disabled=true;setThinking();try{const res=await fetch(API_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+DEMO_KEY,'x-api-key':DEMO_KEY},body:JSON.stringify({proof:claim,proof_type:'claim'})});if(res.status===429){showErr('Rate limit reached. Please wait a moment.');resetIdle();return;}let data;try{data=await res.json();}catch(e){showErr('Unexpected response. Please try again.');resetIdle();return;}if(!res.ok||!data.success){showErr(data.message||data.error||'Review failed — please try again.');resetIdle();return;}bumpUsage();updateRateBar();const srBox=document.getElementById('srBox'),srTxt=document.getElementById('srText');srBox.className='sr-box active';srTxt.className='sr-text';srTxt.textContent=buildSignalRead(data);['gpt','gemini','claude'].forEach((k,i)=>{if(data.verdicts?.[k])renderBox(i,data.verdicts[k]);});document.getElementById('ctaSection').classList.add('visible');document.getElementById('srBox').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){showErr('Could not reach the review service. Please check your connection.');resetIdle();}finally{btn.classList.remove('loading');btn.disabled=getUsage()>=DAILY_LIMIT;}});
+    document.getElementById('reviewAnotherBtn').addEventListener('click',()=>{document.getElementById('claimInput').value='';document.getElementById('charCount').textContent='0 / 10,000';document.getElementById('errorBanner').classList.remove('visible');resetIdle();document.getElementById('ctaSection').classList.remove('visible');document.getElementById('claimInput').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>document.getElementById('claimInput').focus(),400);});
+    function showErr(msg){const el=document.getElementById('errorBanner');el.textContent=msg;el.classList.add('visible');}
+    function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+    updateRateBar();
+  </script>
+</body>
+</html>
