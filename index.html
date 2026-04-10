@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X1XWXRMBFM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-X1XWXRMBFM");
+</script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SignalWitness — Three Independent Reviews</title>
@@ -174,6 +183,49 @@
     .footer-bottom{padding:16px 40px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
     .footer-bottom-copy{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);}
     .footer-tagline-stamp{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);letter-spacing:0.08em;}
+
+
+    /* ── PROOF TRAIL ── */
+    .pt-section{padding:64px 0 0;position:relative;z-index:2;}
+    .pt-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+    .pt-title{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--text-primary);}
+    .pt-subtitle{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);letter-spacing:0.04em;}
+    .pt-list{display:flex;flex-direction:column;gap:8px;}
+    .pt-empty{text-align:center;padding:40px 20px;color:var(--text-dim);font-size:14px;font-style:italic;}
+    .pt-entry{background:var(--bg-card);border:1px solid var(--border-bright);border-radius:12px;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s;cursor:pointer;}
+    .pt-entry:hover{border-color:var(--border-bright);box-shadow:0 2px 12px rgba(56,189,248,0.06);}
+    .pt-row{display:flex;align-items:center;gap:14px;padding:14px 20px;}
+    .pt-id{font-family:var(--font-mono);font-size:12px;color:var(--cyan);min-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .pt-time{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);min-width:90px;}
+    .pt-providers{display:flex;gap:6px;flex:1;}
+    .pt-prov-tag{font-family:var(--font-mono);font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(56,189,248,0.1);color:var(--cyan);border:1px solid rgba(56,189,248,0.2);}
+    .pt-consensus{font-family:var(--font-mono);font-size:10px;font-weight:700;padding:4px 10px;border-radius:5px;text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;}
+    .pt-consensus.full{background:rgba(74,222,128,0.15);color:var(--green);border:1px solid rgba(74,222,128,0.3);}
+    .pt-consensus.partial{background:rgba(251,191,36,0.15);color:var(--amber);border:1px solid rgba(251,191,36,0.3);}
+    .pt-consensus.disputed{background:rgba(248,113,113,0.15);color:var(--red);border:1px solid rgba(248,113,113,0.3);}
+    .pt-consensus.unknown{background:rgba(100,116,139,0.12);color:var(--text-dim);border:1px solid rgba(100,116,139,0.2);}
+    .pt-chevron{color:var(--text-dim);font-size:14px;transition:transform 0.25s;margin-left:auto;flex-shrink:0;}
+    .pt-entry.open .pt-chevron{transform:rotate(90deg);}
+    .pt-detail{display:none;padding:0 20px 18px;border-top:1px solid var(--border);}
+    .pt-entry.open .pt-detail{display:block;}
+    .pt-proof-text{font-size:13px;color:var(--text-secondary);line-height:1.6;margin:14px 0;padding:12px 16px;background:rgba(0,0,0,0.25);border-radius:8px;border-left:3px solid var(--cyan-dim);}
+    .pt-hash{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-bottom:14px;}
+    .pt-verdicts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+    .pt-verdict-card{background:rgba(0,0,0,0.2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+    .pt-verdict-provider{font-family:var(--font-mono);font-size:10px;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+    .pt-verdict-badge{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:6px;}
+    .pt-verdict-badge.confirmed{background:rgba(74,222,128,0.15);color:var(--green);}
+    .pt-verdict-badge.partial{background:rgba(251,191,36,0.15);color:var(--amber);}
+    .pt-verdict-badge.disputed{background:rgba(248,113,113,0.15);color:var(--red);}
+    .pt-verdict-badge.error{background:rgba(100,116,139,0.12);color:var(--text-dim);}
+    .pt-verdict-reasoning{font-size:11px;color:var(--text-secondary);line-height:1.55;}
+    .pt-score{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-top:10px;}
+    @media(max-width:768px){
+      .pt-row{flex-wrap:wrap;gap:8px;}
+      .pt-id{min-width:auto;max-width:100%;}
+      .pt-providers{order:3;width:100%;}
+      .pt-verdicts-grid{grid-template-columns:1fr;}
+    }
 
     @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
     .fade-up{animation:fadeUp 0.5s ease-out both;}
@@ -350,6 +402,20 @@
     </div>
   </section>
 
+
+  <!-- ── PROOF TRAIL ── -->
+  <section class=pt-section id=proofTrailSection>
+    <div class=wrap>
+      <div class=pt-header>
+        <div class=pt-title>Public Proof Trail</div>
+        <div class=pt-subtitle>Recent witness records</div>
+      </div>
+      <div class=pt-list id=ptList>
+        <div class=pt-empty>Loading proof trail...</div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── FOOTER ── -->
   <footer>
     <div class="footer-fade"></div>
@@ -392,6 +458,66 @@
     document.getElementById('reviewAnotherBtn').addEventListener('click',()=>{document.getElementById('claimInput').value='';document.getElementById('charCount').textContent='0 / 10,000';document.getElementById('errorBanner').classList.remove('visible');resetIdle();document.getElementById('ctaSection').classList.remove('visible');document.getElementById('claimInput').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>document.getElementById('claimInput').focus(),400);});
     function showErr(msg){const el=document.getElementById('errorBanner');el.textContent=msg;el.classList.add('visible');}
     function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+    // ── PROOF TRAIL ──
+    (function loadProofTrail(){
+      const list=document.getElementById('ptList');
+      if(!list)return;
+      fetch(API_ENDPOINT+'/recent')
+        .then(r=>r.json())
+        .then(data=>{
+          if(!data.success||!data.records||data.records.length===0){
+            list.innerHTML='<div class=pt-empty>No witness records yet.</div>';
+            return;
+          }
+          list.innerHTML='';
+          data.records.forEach(rec=>{
+            const el=document.createElement('div');
+            el.className='pt-entry';
+            const ts=new Date(rec.created_at);
+            const timeStr=ts.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+ts.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+            const cv=rec.consensus_verdict||'';
+            const cvClass=cv.includes('FULL')?'full':cv.includes('PARTIAL')?'partial':cv.includes('DISPUTED')?'disputed':'unknown';
+            const cvLabel=cv.replace(/_/g,' ')||'PENDING';
+            const provTags=(rec.providers_used||[]).map(p=>'<span class=pt-prov-tag>'+esc(p)+'</span>').join('');
+            // Build detail panel
+            let detailHTML='';
+            detailHTML+='<div class=pt-proof-text>'+esc(rec.proof_text||'')+'</div>';
+            detailHTML+='<div class=pt-hash>Hash: '+esc(rec.proof_hash||'--')+'</div>';
+            if(rec.verdicts&&typeof rec.verdicts==='object'){
+              detailHTML+='<div class=pt-verdicts-grid>';
+              for(const[prov,v] of Object.entries(rec.verdicts)){
+                if(!v)continue;
+                const vd=(v.verdict||'ERROR').toUpperCase();
+                const vCls=vd.includes('CONFIRM')?'confirmed':vd.includes('PARTIAL')?'partial':vd.includes('DISPUT')||vd.includes('CONTEST')?'disputed':'error';
+                const conf=typeof v.confidence==='number'?Math.round(v.confidence*100)+'%':'--';
+                const reason=v.reasoning?esc(v.reasoning.substring(0,160))+(v.reasoning.length>160?'...':''):'';
+                detailHTML+='<div class=pt-verdict-card>';
+                detailHTML+='<div class=pt-verdict-provider>'+esc(prov)+'</div>';
+                detailHTML+='<div class=pt-verdict-badge +vCls+>'+esc(vd)+' ('+conf+')</div>';
+                if(reason)detailHTML+='<div class=pt-verdict-reasoning>'+reason+'</div>';
+                detailHTML+='</div>';
+              }
+              detailHTML+='</div>';
+            }
+            if(rec.consensus_score!=null){
+              detailHTML+='<div class=pt-score>Consensus score: '+Math.round(rec.consensus_score*100)+'%</div>';
+            }
+            el.innerHTML='<div class=pt-row>'
+              +'<span class=pt-id>'+esc(rec.proof_id)+'</span>'
+              +'<span class=pt-time>'+esc(timeStr)+'</span>'
+              +'<span class=pt-providers>'+provTags+'</span>'
+              +'<span class=pt-consensus +cvClass+>'+cvLabel+'</span>'
+              +'<span class=pt-chevron>&#9656;</span>'
+              +'</div>'
+              +'<div class=pt-detail>'+detailHTML+'</div>';
+            el.querySelector('.pt-row').addEventListener('click',function(){el.classList.toggle('open');});
+            list.appendChild(el);
+          });
+        })
+        .catch(()=>{list.innerHTML='<div class=pt-empty>Could not load proof trail.</div>';});
+    })();
+
     updateRateBar();
   </script>
 </body>
